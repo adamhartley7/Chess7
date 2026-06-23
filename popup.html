@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chess7</title>
+  <style>
+    :root { --glow:#00e5ff; }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      width: 300px; font-family: "Segoe UI", system-ui, sans-serif; color: #eaf0ff;
+      background: radial-gradient(circle at 30% 0%, #1a1a3e, #0a0a18 80%); padding: 16px;
+    }
+    .top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .logo { font-size: 30px; filter: drop-shadow(0 0 10px var(--glow)); }
+    h1 { font-size: 20px; font-weight: 800; }
+    h1 span { color: var(--glow); text-shadow: 0 0 12px var(--glow); }
+    .tag { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #8b97b8; }
+    .stats { display: flex; gap: 8px; margin-bottom: 14px; }
+    .st { flex: 1; text-align: center; padding: 10px 4px; border-radius: 10px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+    .st b { display: block; font-size: 19px; color: var(--glow); }
+    .st span { font-size: 9px; text-transform: uppercase; color: #8b97b8; letter-spacing: 1px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    button { padding: 11px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #eaf0ff;
+      transition: all .15s; }
+    button:hover { border-color: var(--glow); color: var(--glow); transform: translateY(-2px); }
+    .primary { grid-column: 1 / -1; background: var(--glow); color: #06121e; border: none;
+      box-shadow: 0 0 20px -4px var(--glow); }
+    .primary:hover { color: #06121e; filter: brightness(1.08); }
+    .foot { text-align: center; font-size: 10px; color: #8b97b8; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <span class="logo">♞</span>
+    <div>
+      <h1>Chess<span>7</span></h1>
+      <div class="tag">free chess trainer</div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="st"><b id="rating">—</b><span>Puzzle</span></div>
+    <div class="st"><b id="streak">—</b><span>Streak</span></div>
+    <div class="st"><b id="wins">—</b><span>Wins</span></div>
+  </div>
+  <div class="grid">
+    <button class="primary" data-mode="play">▶ Open Trainer</button>
+    <button data-mode="puzzle">✦ Puzzles</button>
+    <button data-mode="opening">♜ Openings</button>
+    <button data-mode="analysis">⌕ Analysis</button>
+    <button data-mode="play">♚ Play Bot</button>
+  </div>
+  <div class="foot">100% free · no account · runs locally</div>
+  <script src="popup.js"></script>
+</body>
+</html>
