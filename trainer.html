@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess7 — Free Chess Trainer</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app" class="c7-app">
+
+    <!-- Header -->
+    <header class="c7-header">
+      <div class="c7-brand">
+        <span class="c7-logo">♞</span>
+        <div>
+          <h1>Chess<span>7</span></h1>
+          <p class="c7-tag">free customisable chess trainer</p>
+        </div>
+      </div>
+      <nav class="c7-modes" id="modes">
+        <button class="c7-mode active" data-mode="play"><span>♚</span>Play Bot</button>
+        <button class="c7-mode" data-mode="puzzle"><span>✦</span>Puzzles</button>
+        <button class="c7-mode" data-mode="opening"><span>♜</span>Openings</button>
+        <button class="c7-mode" data-mode="analysis"><span>⌕</span>Analysis</button>
+      </nav>
+      <button class="c7-icon-btn" id="settingsBtn" title="Customise (S)">⚙</button>
+    </header>
+
+    <!-- Main -->
+    <main class="c7-main">
+      <!-- Left rail: eval + captured -->
+      <aside class="c7-rail left">
+        <div class="c7-evalbar" id="evalbar" title="Evaluation">
+          <div class="c7-eval-fill" id="evalFill"></div>
+          <span class="c7-eval-num" id="evalNum">0.0</span>
+        </div>
+      </aside>
+
+      <!-- Board -->
+      <section class="c7-stage">
+        <div class="c7-player top" id="playerTop">
+          <span class="c7-avatar" id="avatarTop">♚</span>
+          <span class="c7-pname" id="nameTop">Computer</span>
+          <span class="c7-captured" id="capTop"></span>
+          <span class="c7-matnum" id="matTop"></span>
+        </div>
+        <div class="c7-board-wrap">
+          <div id="board"></div>
+          <div class="c7-overlay" id="boardOverlay"></div>
+          <canvas id="confetti" class="c7-confetti"></canvas>
+        </div>
+        <div class="c7-player bottom" id="playerBottom">
+          <span class="c7-avatar" id="avatarBottom">☺</span>
+          <span class="c7-pname" id="nameBottom">You</span>
+          <span class="c7-captured" id="capBottom"></span>
+          <span class="c7-matnum" id="matBottom"></span>
+        </div>
+        <div class="c7-toolbar" id="toolbar">
+          <button class="c7-tool" id="btnFlip" title="Flip board (F)">⇅ Flip</button>
+          <button class="c7-tool" id="btnHint" title="Hint (H)">💡 Hint</button>
+          <button class="c7-tool" id="btnUndo" title="Take back (←)">↩ Undo</button>
+          <button class="c7-tool" id="btnNew" title="New (N)">✚ New</button>
+        </div>
+      </section>
+
+      <!-- Right panel: mode-specific -->
+      <aside class="c7-panel" id="panel"></aside>
+    </main>
+
+    <footer class="c7-footer">
+      <span id="statusMsg">Ready.</span>
+      <span class="c7-foot-right">100% free · runs locally · no account · <kbd>F</kbd> flip · <kbd>H</kbd> hint · <kbd>N</kbd> new</span>
+    </footer>
+
+    <!-- Settings drawer -->
+    <div class="c7-drawer" id="drawer">
+      <div class="c7-drawer-inner">
+        <div class="c7-drawer-head">
+          <h2>Customise</h2>
+          <button class="c7-icon-btn" id="closeDrawer">✕</button>
+        </div>
+        <div class="c7-set-group">
+          <label>Board theme</label>
+          <div class="c7-swatches" id="themeSwatches"></div>
+        </div>
+        <div class="c7-set-group">
+          <label>Piece style</label>
+          <div class="c7-pill-row" id="pieceStyles"></div>
+        </div>
+        <div class="c7-set-group toggles">
+          <label class="c7-toggle"><input type="checkbox" id="setSound"><span>Sound effects</span></label>
+          <label class="c7-toggle"><input type="checkbox" id="setAnimate"><span>Animations</span></label>
+          <label class="c7-toggle"><input type="checkbox" id="setHints"><span>Show legal moves</span></label>
+          <label class="c7-toggle"><input type="checkbox" id="setCoords"><span>Coordinates</span></label>
+          <label class="c7-toggle"><input type="checkbox" id="setLast"><span>Highlight last move</span></label>
+          <label class="c7-toggle"><input type="checkbox" id="setConfetti"><span>Confetti</span></label>
+        </div>
+        <div class="c7-set-group">
+          <label>Animation speed <span id="animVal" class="c7-mini"></span></label>
+          <input type="range" id="setAnimSpeed" min="60" max="380" step="20" />
+        </div>
+        <div class="c7-set-group">
+          <button class="c7-tool wide danger" id="resetStats">Reset stats &amp; settings</button>
+        </div>
+      </div>
+    </div>
+    <div class="c7-scrim" id="scrim"></div>
+  </div>
+
+  <script src="src/chess.js"></script>
+  <script src="src/ai.js"></script>
+  <script src="src/sound.js"></script>
+  <script src="src/themes.js"></script>
+  <script src="src/puzzles.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
