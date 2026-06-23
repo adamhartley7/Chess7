@@ -1,0 +1,33 @@
+/* content.css — floating Chess7 launcher */
+#chess7-fab {
+  position: fixed; right: 18px; bottom: 18px; z-index: 2147483600;
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #1b1f2b, #11141d);
+  border: 1px solid #2c3344; border-radius: 999px;
+  padding: 8px 16px 8px 10px; cursor: pointer; user-select: none;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .45);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  transition: transform .18s, box-shadow .18s;
+}
+#chess7-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(125, 217, 87, .35); }
+#chess7-fab .c7-pawn {
+  font-size: 26px; color: #7dd957; line-height: 1;
+  filter: drop-shadow(0 0 8px #7dd957);
+}
+#chess7-fab .c7-label { display: flex; flex-direction: column; line-height: 1.15; }
+#chess7-fab .c7-label b { color: #e8ecf4; font-size: 14px; font-weight: 800; }
+#chess7-fab .c7-label span { color: #8b93a7; font-size: 11px; }
+
+#chess7-menu {
+  position: absolute; bottom: calc(100% + 10px); right: 0;
+  display: none; flex-direction: column; gap: 4px;
+  background: #1b1f2b; border: 1px solid #2c3344; border-radius: 12px; padding: 6px;
+  min-width: 150px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+#chess7-fab:hover #chess7-menu { display: flex; }
+#chess7-menu button {
+  background: transparent; border: none; color: #e8ecf4; text-align: left;
+  padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+  font-family: inherit;
+}
+#chess7-menu button:hover { background: #222736; color: #7dd957; }

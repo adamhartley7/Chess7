@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "name": "Chess7 — Free Chess Trainer",
+  "version": "1.0.0",
+  "description": "A free, fun, fully-customisable chess trainer: play a built-in bot, solve tactics, drill openings, and analyse games. No account, no paywall, works offline.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Chess7 Trainer",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chess.com/*", "*://*.lichess.org/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    "board.html",
+    "board.css",
+    "src/chess.js",
+    "src/ai.js",
+    "src/puzzles.js",
+    "src/openings.js",
+    "src/engine-worker.js",
+    "src/app.js",
+    "icons/icon-128.png"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chess7-trainer@adamhartley",
+      "strict_min_version": "91.0"
+    }
+  }
+}
