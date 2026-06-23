@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1117" />
+  <title>Chess7 — Free Chess Trainer</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-brand>♞ <span>Chess7</span></button>
+    <nav class="modes">
+      <button data-mode="home" class="active">Home</button>
+      <button data-mode="play">Play</button>
+      <button data-mode="tactics">Puzzles</button>
+      <button data-mode="openings">Openings</button>
+      <button data-mode="analysis">Analysis</button>
+    </nav>
+    <div class="profile-chip">
+      <span class="level">Lv 1</span>
+      <div class="xp-bar"><i></i></div>
+      <span class="streak">🔥 0</span>
+      <button class="settings-btn" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-wrap">
+      <div class="eval-bar"><div class="fill"></div><span class="eval-num">0.0</span></div>
+      <div class="board-col">
+        <div id="board"></div>
+        <div class="board-status">Loading…</div>
+      </div>
+    </section>
+    <aside class="panel" id="panel"></aside>
+  </main>
+
+  <div class="drawer-scrim"></div>
+  <aside class="settings-drawer"></aside>
+
+  <script type="module" src="src/app.js"></script>
+  <noscript><p style="padding:2rem;color:#fff">Chess7 needs JavaScript enabled.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Chess7 — Free Chess Trainer",
+  "version": "1.0.0",
+  "description": "A free, fun, fully customisable chess trainer: play the AI, solve tactics, drill openings and analyse — all offline, no account.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "action": {
+    "default_title": "Open Chess7 Trainer",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon.svg",
+      "96": "icons/icon.svg"
+    }
+  },
+  "permissions": ["storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chess7@adamhartley.github.io",
+      "strict_min_version": "109.0"
+    }
+  }
+}

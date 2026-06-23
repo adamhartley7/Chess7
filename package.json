@@ -1,0 +1,15 @@
+{
+  "name": "chess7",
+  "version": "1.0.0",
+  "description": "A free, fun, fully customisable chess trainer — Firefox extension & web app.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node test/perft.mjs",
+    "test:dom": "node test/dom-smoke.mjs",
+    "build-puzzles": "node test/build-puzzles.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}
